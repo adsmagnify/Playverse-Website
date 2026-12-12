@@ -19,10 +19,12 @@ import {
 } from "@/components/PlayVerseUI";
 import { ZoneShowcase } from "@/components/ZoneShowcase";
 import { CountUp, Reveal } from "@/components/motion";
+import { bgImageStyle } from "@/lib/bgImage";
 import {
   disciplines,
   experiences,
   heroImage,
+  heroRecord,
   integratedExperiences,
   marqueeItems,
   principlesIntro,
@@ -69,16 +71,18 @@ export default function HomePage() {
             <div className="absolute inset-0 bg-gradient-to-r from-void/70 via-void/25 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-void/90 via-transparent to-transparent" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_32%,rgba(0,240,255,0.14),transparent_58%)]" />
+            {/* Phones: quieter photo so the copy reads cleanly */}
+            <div className="absolute inset-0 bg-void/45 md:hidden" />
           </div>
           <div className="field-grid pointer-events-none absolute inset-0 z-[2] opacity-25" />
           <div className="pointer-events-none absolute inset-0 z-[2] hidden opacity-35 md:block">
             <StadiumLights />
           </div>
-          <HudCorners className="z-10 opacity-70" />
+          <HudCorners className="z-10 opacity-70 max-md:hidden" />
 
           <div
             data-zones-reveal
-            className="absolute inset-0 z-[11] flex flex-col overflow-hidden opacity-0"
+            className="invisible absolute inset-0 z-[11] flex flex-col overflow-hidden opacity-0"
           >
             <div
               data-zones-reveal-scrim
@@ -109,45 +113,70 @@ export default function HomePage() {
               className="flex flex-col px-5 pb-10 pt-4 md:px-8 md:pb-12 md:pt-6"
             >
 
-            <div className="mt-4 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-              <motion.div
+            {/* Story stays one left-aligned column. The record is a rail
+                under it: same inset on both edges, line on the left,
+                actions on the right. */}
+            <div className="mt-4 flex max-w-xl flex-col gap-5">
+              <motion.h1
+                className="font-display text-3xl leading-[0.92] tracking-[0.06em] text-cyan md:text-5xl"
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease, delay: 0.22 }}
               >
-                <h1 className="max-w-xl font-display text-3xl tracking-[0.08em] text-cyan md:text-5xl">
-                  India&apos;s gaming &
-                  <span className="text-magenta"> digital </span>
-                  culture festival
-                </h1>
-                <p className="mt-4 max-w-md text-sm leading-relaxed text-ghost-dim md:text-base">
-                  Esports, creators, cosplay, tech, indie games, food, and live
-                  entertainment — one immersive festival by ASAI.
-                </p>
-              </motion.div>
+                India&apos;s gaming &
+                <span className="text-magenta"> digital </span>
+                culture festival
+              </motion.h1>
 
-              <motion.div
-                className="flex flex-wrap gap-3"
-                initial={{ opacity: 0, y: 16 }}
+              <motion.p
+                className="hidden max-w-md text-sm leading-relaxed text-ghost-dim md:block md:text-base"
+                initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.7 }}
+                transition={{ duration: 0.8, ease, delay: 0.3 }}
               >
-                <MagneticButton href="/events" variant="solid">
-                  Explore Zones
-                </MagneticButton>
-                <MagneticButton href="/registration">Register</MagneticButton>
-              </motion.div>
+                Esports, creators, cosplay, tech, indie games, food, and live
+                entertainment — one immersive festival by ASAI.
+              </motion.p>
             </div>
 
             <motion.div
-              className="mt-10 flex items-center justify-between pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ghost-dim"
+              className="mt-7 md:mt-10"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease, delay: 0.36 }}
+            >
+              <div className="pv-rail-line" aria-hidden />
+              <div className="mt-5 flex flex-col gap-6 md:mt-5 md:flex-row md:items-end md:justify-between md:gap-10">
+                <div className="min-w-0">
+                  {/* The headline already says "record attempt" — the
+                      kicker is desktop-only to keep phones calm. */}
+                  <p className="pv-kicker mb-2 hidden text-lime md:block">
+                    Record attempt
+                  </p>
+                  <p className="font-display text-[clamp(1.7rem,3.2vw,2.85rem)] leading-[0.95] tracking-[0.06em] text-ghost md:leading-[0.9] [text-shadow:0_2px_18px_rgba(5,5,8,0.85)]">
+                    {heroRecord.line} <br className="md:hidden" />
+                    {heroRecord.lineEnd}{" "}
+                    <span className="text-lime">{heroRecord.accent}</span>
+                  </p>
+                </div>
+                <div className="flex shrink-0 flex-wrap gap-3">
+                  <MagneticButton href="/events" variant="solid">
+                    Explore Zones
+                  </MagneticButton>
+                  <MagneticButton href="/registration">Register</MagneticButton>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              className="mt-8 flex items-center justify-center pt-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ghost-dim md:mt-10 md:justify-between"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.65 }}
             >
-              <span className="text-lime">01 · Init</span>
+              <span className="hidden text-lime md:inline">01 · Init</span>
               <span className="scroll-cue text-cyan">Scroll to explore</span>
-              <span className="text-magenta">Created by ASAI</span>
+              <span className="hidden text-magenta md:inline">Created by ASAI</span>
             </motion.div>
           </div>
           </div>
@@ -351,14 +380,15 @@ export default function HomePage() {
       >
         <div
           data-scroll-cta-bg
-          className="absolute inset-0 scale-105 bg-cover bg-center opacity-40 md:will-change-transform"
-          style={{
-            backgroundImage:
-              "url(https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=2000&q=80)",
-          }}
+          className="pv-bg absolute inset-0 scale-105 bg-cover bg-center opacity-40 md:will-change-transform"
+          style={bgImageStyle(
+            "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=2000&q=80"
+          )}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-void via-void/90 to-void/50" />
-        <StadiumLights />
+        <div className="hidden md:block">
+          <StadiumLights />
+        </div>
         <div className="relative mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <div data-scroll-cta-copy>
             <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-lime">

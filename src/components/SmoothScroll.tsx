@@ -15,6 +15,9 @@ import { shouldUseSmoothScroll } from "@/lib/perf";
 import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
+// Phones: don't re-measure every scroll trigger when the address bar
+// slides in/out (that resize fires constantly while scrolling).
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 type ScrollContextValue = {
   scrollToTop: (immediate?: boolean) => void;

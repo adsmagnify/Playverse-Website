@@ -24,6 +24,9 @@ export function Footer() {
           <a href={`mailto:${siteMeta.email}`} className="hover:text-cyan">
             {siteMeta.email}
           </a>
+          <a href={`tel:${siteMeta.phoneHref}`} className="hover:text-cyan">
+            {siteMeta.phone}
+          </a>
           <a href={siteMeta.socials.discord} className="hover:text-magenta">
             Discord
           </a>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { TransitionLink } from "@/components/TransitionLink";
 import type { Experience } from "@/data/content";
 
@@ -73,6 +74,7 @@ export function ZoneOrbitMap({ zones }: { zones: Experience[] }) {
   const wedgeSpan = 360 / zones.length;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const [isTouch, setIsTouch] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   // Detect touch devices
   useEffect(() => {
@@ -84,16 +86,42 @@ export function ZoneOrbitMap({ zones }: { zones: Experience[] }) {
     return () => mq.removeEventListener("change", apply);
   }, []);
 
-  // Auto-cycle wedges on touch devices
+  // Auto-cycle wedges on touch devices — only while the wheel is actually
+  // on screen and shown (on the home page it sits hidden in the hero until
+  // you scroll), so phones aren't repainting it in the background.
   useEffect(() => {
-    if (!isTouch || zones.length === 0) return;
-    setActiveIndex(0);
-    const interval = window.setInterval(() => {
-      setActiveIndex((prev) =>
-        prev === null ? 0 : (prev + 1) % zones.length
-      );
-    }, 1400);
-    return () => window.clearInterval(interval);
+    const el = rootRef.current;
+    if (!isTouch || zones.length === 0 || !el) return;
+
+    let interval = 0;
+    const isShown = () =>
+      typeof el.checkVisibility !== "function" ||
+      el.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+
+    const start = () => {
+      if (interval) return;
+      interval = window.setInterval(() => {
+        if (!isShown()) return;
+        setActiveIndex((prev) =>
+          prev === null ? 0 : (prev + 1) % zones.length
+        );
+      }, 1400);
+    };
+    const stop = () => {
+      window.clearInterval(interval);
+      interval = 0;
+    };
+
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) start();
+      else stop();
+    });
+    io.observe(el);
+
+    return () => {
+      io.disconnect();
+      stop();
+    };
   }, [isTouch, zones.length]);
 
   const popOffset = (index: number) => {
@@ -107,6 +135,7 @@ export function ZoneOrbitMap({ zones }: { zones: Experience[] }) {
 
   return (
     <div
+      ref={rootRef}
       className="relative mx-auto aspect-square w-[min(92vw,68svh,560px)]"
       data-zone-orbit
       aria-label="One festival arena divided into nine zones"
@@ -148,7 +177,7 @@ export function ZoneOrbitMap({ zones }: { zones: Experience[] }) {
               onMouseLeave={() => {
                 if (!isTouch) setActiveIndex(null);
               }}
-              className="absolute inset-0 block will-change-transform"
+              className="absolute inset-0 block md:will-change-transform"
               style={{
                 clipPath: wedgeClipPath(start, end),
                 transform: `translate(${isActive ? pop.x : 0}%, ${
@@ -163,10 +192,12 @@ export function ZoneOrbitMap({ zones }: { zones: Experience[] }) {
               }}
               aria-label={label}
             >
-              <img
+              <Image
                 src={zone.image}
                 alt=""
-                className="absolute inset-0 h-full w-full object-cover brightness-[0.72] saturate-[1.25]"
+                fill
+                sizes="(max-width: 768px) 92vw, 560px"
+                className="object-cover brightness-[0.72] saturate-[1.25]"
                 style={{
                   transform: `translate(${imgShiftX}%, ${imgShiftY}%) scale(1.18)`,
                   transformOrigin: "50% 50%",

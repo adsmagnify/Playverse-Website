@@ -5,6 +5,7 @@ import {
   eventImageTransitionName,
   eventTitleTransitionName,
 } from "@/lib/sharedTransition";
+import { bgImageStyle } from "@/lib/bgImage";
 
 export function SharedEventImage({
   slug,
@@ -19,13 +20,13 @@ export function SharedEventImage({
 }) {
   const style: CSSProperties = {
     viewTransitionName: eventImageTransitionName(slug),
-    backgroundImage: `url(${src})`,
+    ...bgImageStyle(src),
   };
 
   return (
     <>
       <div
-        className={`absolute inset-0 z-0 bg-cover bg-center bg-no-repeat ${imageClassName}`}
+        className={`pv-bg absolute inset-0 z-0 bg-cover bg-center bg-no-repeat ${imageClassName}`}
         style={style}
         aria-hidden
       />

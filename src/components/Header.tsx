@@ -29,7 +29,9 @@ export function Header() {
       <header
         style={{ viewTransitionName: "site-header" } as CSSProperties}
         className={`fixed inset-x-0 top-0 z-50 overflow-visible transition-colors duration-300 ${
-          scrolled || open ? "bg-void/85 backdrop-blur-md" : "bg-transparent"
+          scrolled || open
+            ? "bg-void/95 md:bg-void/85 md:backdrop-blur-md"
+            : "bg-transparent"
         }`}
       >
         <div className="flex h-14 items-center justify-between px-5 md:h-16 md:px-8">

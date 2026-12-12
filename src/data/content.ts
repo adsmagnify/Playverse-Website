@@ -3,12 +3,12 @@ export const siteMeta = {
   title: "Asaiverse | Gaming, Esports & Digital Culture Festival",
   description:
     "Asaiverse is a premier gaming, esports, technology, and digital culture festival by ASAI — where competition, creativity, technology, and entertainment converge.",
-  email: "hello@asaiverse.com",
+  email: "Contact@asaiverse.com",
   logo: "/asaiverse-logo.svg",
   favicon: "/asaiverse-favicon.svg",
   tagline: "esports | creators | cosplay",
-  phone: "+91 98765 43210",
-  phoneHref: "+919876543210",
+  phone: "+91 98711 65194",
+  phoneHref: "+919871165194",
   socials: {
     instagram: "https://instagram.com/",
     youtube: "https://youtube.com/",
@@ -21,6 +21,7 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Zones", href: "/events" },
   { label: "About", href: "/about" },
+  { label: "Sponsors", href: "/sponsors" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -265,7 +266,7 @@ export const experiences: Experience[] = [
       "Asaiverse extends beyond gaming with live entertainment designed to energize audiences and create memorable experiences. The entertainment zone hosts musical performances, cultural acts, celebrity appearances, and evening headline shows.",
     image:
       // "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1800&q=80",
-      "rock-concert.jpg",
+      "/rock-concert.jpg",
     attractions: [
       "Live rock performances",
       "Music concerts",
@@ -360,13 +361,19 @@ export const faqs = [
   },
   {
     q: "Can cosplayers and sponsors register online?",
-    a: "Cosplayers register directly from the Registration page. Brands and sponsors can explore partnership tiers from the Sponsor section on the homepage.",
+    a: "Cosplayers register directly from the Registration page. Brands and sponsors can explore partnership tiers on the Sponsors page.",
   },
   {
     q: "Who created Asaiverse?",
     a: "Asaiverse is created by ASAI as a world-class platform to empower gamers, creators, developers, brands, and communities across India's gaming and digital entertainment ecosystem.",
   },
 ];
+
+export const heroRecord = {
+  line: "First world record",
+  lineEnd: "attempt for",
+  accent: "esports",
+};
 
 export const heroImage =
   "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=2400&q=80";
@@ -418,10 +425,324 @@ export const sponsorSection = {
   tiers: [
     "Title Sponsor",
     "Zone Partner",
-    "Booth Activation",
-    "Brand Integration",
+    "Category Partner",
+    "Exhibition Partner",
   ],
-  href: "/registration/sponsors",
+  href: "/sponsors",
+};
+
+/* ---------- Sponsors page (source: Asaiverse title sponsorship proposal) ---------- */
+
+// Packed esports arena: crowd facing the stage and big screens (supplied by the client).
+export const sponsorsHeroImage = "/sponsors-hero.webp";
+
+export const sponsorContact = {
+  label: "Sponsorship desk",
+  email: "Gaurav@asaiverse.com",
+  phones: [
+    { display: "+91 76663 25635", href: "+917666325635" },
+    { display: "+91 98113 41770", href: "+919811341770" },
+  ],
+};
+
+type Accent = "cyan" | "magenta" | "lime";
+
+export type SponsorTier = {
+  id: string;
+  name: string;
+  price: string;
+  unit: string;
+  tagline: string;
+  copy: string;
+  accent: Accent;
+  includes?: string[];
+  chips?: string[];
+  options?: { label: string; price: string }[];
+};
+
+export const sponsorship = {
+  hero: {
+    badge: "Sponsorship open · Edition 1",
+    description:
+      "Asaiverse Edition 1 · Delhi NCR · 27–28 February 2027. Title, zone, category and exhibition partnerships are now open.",
+  },
+  marquee: [
+    "TITLE SPONSOR",
+    "ZONE PARTNER",
+    "CATEGORY PARTNER",
+    "EXHIBITION PARTNER",
+    "15,000+ PLAYERS",
+    "9 ZONES",
+    "LIVE ON YOUTUBE",
+    "DELHI NCR",
+  ],
+  glance: {
+    copy: "An ambitious large-scale participation initiative, designed to create a moment that could make history in the Indian gaming ecosystem. Thousands of gamers, two days, one dedicated physical esports platform.",
+    stats: [
+      { value: "15", suffix: "K+", label: "Target esports players" },
+      { value: "5", suffix: "K+", label: "Registrations already received" },
+      { value: "30", suffix: "K", label: "Stretch footfall target (approx.)" },
+      { value: "9", suffix: "", label: "Themed zones" },
+    ],
+    record:
+      "Proposed world record attempt: 15,000 esports players under one roof. A signature moment for the inaugural Title Sponsor.",
+    note: "Proposed attempt only. Record category, format, approval and verification are not yet confirmed. Registrations are not confirmed attendance.",
+  },
+  market: {
+    stats: [
+      {
+        value: "555M",
+        label: "Indians playing",
+        copy: "Around 555 million Indians played mobile games in 2025.",
+      },
+      {
+        value: "17%",
+        label: "Projected CAGR",
+        copy: "Video games market growth, CY2025 to CY2030.",
+      },
+      {
+        value: "$3.2B",
+        label: "Market by 2030",
+        copy: "Projected size of India's video games market.",
+      },
+    ],
+    source:
+      "Source: Lumikai, State of India Interactive Media Report 2025. Estimates; video games market excludes real-money gaming.",
+  },
+  reach: [
+    {
+      title: "See",
+      copy: "Your product and brand in every zone, on every screen.",
+    },
+    {
+      title: "Experience",
+      copy: "Hands-on demos, challenges and sampling inside the festival.",
+    },
+    {
+      title: "Remember",
+      copy: "A wider, enhanced reach among the youth, long after the event.",
+    },
+  ],
+  audiences: [
+    {
+      title: "Esports players",
+      tag: "Compete and play",
+      copy: "Competitive gamers, teams, college gaming clubs and community participants.",
+      fit: "Devices, connectivity, peripherals and performance challenges.",
+    },
+    {
+      title: "Festival visitors",
+      tag: "Explore and enjoy",
+      copy: "Gaming fans, college students, creators, cosplayers, music and food enthusiasts.",
+      fit: "Sampling, fashion, technology and lifestyle activations.",
+    },
+  ],
+  states: [
+    "Delhi",
+    "Haryana",
+    "Punjab",
+    "Himachal Pradesh",
+    "Rajasthan",
+    "Uttar Pradesh",
+    "Uttarakhand",
+  ],
+  tiers: [
+    {
+      id: "title",
+      name: "Title Sponsor",
+      price: "₹2 Cr",
+      unit: "+ GST",
+      tagline: "The face of the festival.",
+      copy: "Be the brand behind the world record attempt. The Title Sponsor leads Edition 1, with presence in all nine zones, the main stage and every stream.",
+      accent: "lime",
+      includes: [
+        "Festival naming rights",
+        "Presence in all nine zones and the main stage",
+        "Product placement and live demos",
+        "Streams, content and creators",
+        "State-wise data and leads",
+        "A verified impact report",
+      ],
+    },
+    {
+      id: "zone",
+      name: "Zone Partner",
+      price: "₹30 Lakh",
+      unit: "each + GST",
+      tagline: "Own a zone outright.",
+      copy: "Owns one of the nine zones: theme, design, branding and activations. One brand per zone, presented under the Title Sponsor.",
+      accent: "cyan",
+    },
+    {
+      id: "category",
+      name: "Category Partner",
+      price: "₹10 Lakh",
+      unit: "each + GST",
+      tagline: "Exclusive in your category.",
+      copy: "One exclusive partner per category:",
+      accent: "magenta",
+      chips: [
+        "Internet",
+        "Smartphone",
+        "Energy Drink",
+        "Snack Bars",
+        "Quick Commerce",
+        "Gaming Technology",
+        "Food Delivery",
+        "Digital Payment",
+        "Hydration",
+        "Mobility",
+        "Audio & Wearables",
+      ],
+    },
+    {
+      id: "exhibition",
+      name: "Exhibition Partner",
+      price: "From ₹1 Lakh",
+      unit: "+ GST",
+      tagline: "A stall on the festival floor.",
+      copy: "Showcase products directly to players and visitors.",
+      accent: "cyan",
+      options: [
+        { label: "Tech Exhibition stall", price: "₹3 Lakh" },
+        { label: "Brand stall", price: "₹1.5 Lakh / ₹1 Lakh" },
+      ],
+    },
+  ] satisfies SponsorTier[],
+  tiersNote:
+    "Indicative asks, all plus GST. Final inclusions are confirmed in each partnership agreement.",
+  deliverables: [
+    {
+      title: "Brand visibility",
+      items: [
+        "Festival naming: “[Your Brand] presents Asaiverse”",
+        "Logo on main stage, backdrops and entry",
+        "Branding across all nine zones",
+        "Signage and wayfinding presence",
+      ],
+    },
+    {
+      title: "Tournaments",
+      items: [
+        "Presenting partner of qualifiers and finals",
+        "Brand-named trophy and awards slot",
+        "Branded registration page and forms",
+        "Winner and team interactions",
+      ],
+    },
+    {
+      title: "Live streaming",
+      items: [
+        "Overlays and sponsor segments on all streams",
+        "Caster mentions",
+        "Branded highlights and recaps",
+        "Reach across Asaiverse channels",
+      ],
+    },
+    {
+      title: "On-ground activation",
+      items: [
+        "Branded demo area and product placement",
+        "Interactive challenge and Fan Hunt mission",
+        "Sampling or giveaway counters",
+        "Creator meet-and-greet tie-in",
+      ],
+    },
+    {
+      title: "Digital and content",
+      items: [
+        "Campaign across Asaiverse social",
+        "Creator content featuring your brand",
+        "Pre-event teasers and registration drives",
+        "Post-event content package",
+      ],
+    },
+    {
+      title: "Data and reporting",
+      items: [
+        "State-wise registration data, consented",
+        "Qualified leads",
+        "QR footfall and zone engagement",
+        "Post-event impact report",
+      ],
+    },
+  ],
+  deliverablesNote:
+    "Proposed rights and partnership scope are finalised through a focused discussion, aligned with the programme vision and mutually agreed objectives.",
+  activations: [
+    {
+      title: "Smartphones and tech",
+      copy: "Hands-on gaming demos, product comparisons and trial registrations.",
+    },
+    {
+      title: "Telecom",
+      copy: "Connectivity experience, latency challenge and opt-in offers.",
+    },
+    {
+      title: "FMCG and beverages",
+      copy: "Product sampling, challenges and redemption tracking.",
+    },
+    {
+      title: "Lifestyle and fashion",
+      copy: "Creator-led merchandise, styling and fan challenges.",
+    },
+    {
+      title: "Fintech and payments",
+      copy: "Age-eligible onboarding or payment offers, subject to compliance.",
+    },
+    {
+      title: "Automotive and mobility",
+      copy: "Simulators, product displays and qualified interest capture.",
+    },
+  ],
+  live: {
+    titles: ["BGMI", "Free Fire", "Valorant"],
+    copy: "Every BGMI, Free Fire and Valorant match, from qualifiers to finals, goes out live to audiences across India, with your brand on screen.",
+    note: "Sponsor overlays and co-streaming are subject to publisher and platform permissions.",
+  },
+  measurement: [
+    {
+      phase: "Before",
+      title: "Build the audience",
+      items: [
+        "Registration campaign live",
+        "Teasers and creator content",
+        "Online qualifiers streamed",
+        "Pre-event audience data",
+      ],
+    },
+    {
+      phase: "During",
+      title: "Capture every moment",
+      items: [
+        "QR entry and zone scans",
+        "Live streams, viewers and mentions",
+        "Activation and demo counts",
+        "Social buzz tracked daily",
+      ],
+    },
+    {
+      phase: "After",
+      title: "Prove the return",
+      items: [
+        "Impact report with your numbers",
+        "Consented, qualified leads",
+        "Content library for your channels",
+        "Learnings for the next edition",
+      ],
+    },
+  ],
+  season: [
+    { when: "27–28 Feb 2027", city: "Delhi NCR", region: "North India · Launchpad" },
+    { when: "~May 2027", city: "Mumbai", region: "West India" },
+    { when: "~Aug 2027", city: "Bengaluru", region: "South India" },
+    { when: "~Nov 2027", city: "Kolkata", region: "East & Northeast" },
+  ],
+  seasonNote:
+    "Later cities and dates are indicative and depend on venue availability. The full four-city Season is a separate Title partnership.",
+  steps: ["Brief call", "Rights confirmed", "Agreement", "Activation plan"],
+  organiser:
+    "Organised by ASAI: 25+ years of event experience across exhibitions, consumer festivals and government events, including Auto Expo and PETFED.",
 };
 
 export const playerGames = [

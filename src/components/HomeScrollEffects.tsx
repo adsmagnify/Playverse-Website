@@ -19,9 +19,6 @@ export function HomeScrollEffects({
     if (prefersReducedMotion()) return;
 
     const mobile = isMobilePerf();
-    if (mobile) {
-      ScrollTrigger.config({ limitCallbacks: true });
-    }
 
     const ctx = gsap.context(() => {
       const journey = root.querySelector<HTMLElement>("[data-hero-journey]");
@@ -63,7 +60,7 @@ export function HomeScrollEffects({
         }
         gsap.set(heroBg, { filter: "brightness(1)", scale: 1, yPercent: 0 });
         if (zonesReveal) {
-          gsap.set(zonesReveal, { opacity: 0, y: mobile ? 20 : 32 });
+          gsap.set(zonesReveal, { autoAlpha: 0, y: mobile ? 20 : 32 });
         }
         if (zonesRevealScrim) {
           gsap.set(zonesRevealScrim, { opacity: 0 });
@@ -132,13 +129,13 @@ export function HomeScrollEffects({
           if (zonesReveal) {
             journeyTl.fromTo(
               zonesReveal,
-              { opacity: 0, y: 20 },
-              { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" },
+              { autoAlpha: 0, y: 20 },
+              { autoAlpha: 1, y: 0, duration: 0.28, ease: "power2.out" },
               0.32
             );
             journeyTl.to(
               zonesReveal,
-              { opacity: 0, y: -16, duration: 0.18, ease: "power2.in" },
+              { autoAlpha: 0, y: -16, duration: 0.18, ease: "power2.in" },
               0.78
             );
           }
@@ -237,13 +234,13 @@ export function HomeScrollEffects({
           if (zonesReveal) {
             journeyTl.fromTo(
               zonesReveal,
-              { opacity: 0, y: 32 },
-              { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" },
+              { autoAlpha: 0, y: 32 },
+              { autoAlpha: 1, y: 0, duration: 0.32, ease: "power2.out" },
               0.38
             );
             journeyTl.to(
               zonesReveal,
-              { opacity: 0, y: -24, duration: 0.2, ease: "power2.in" },
+              { autoAlpha: 0, y: -24, duration: 0.2, ease: "power2.in" },
               0.82
             );
           }
@@ -322,25 +319,23 @@ export function HomeScrollEffects({
         );
       }
 
-      if (!mobile) {
-        scrollLines.forEach((line) => {
-          gsap.fromTo(
-            line,
-            { scaleX: 0, opacity: 0.4 },
-            {
-              scaleX: 1,
-              opacity: 1,
-              ease: "power2.out",
-              scrollTrigger: {
-                trigger: line,
-                start: "top 92%",
-                end: "top 70%",
-                scrub: 0.8,
-              },
-            }
-          );
-        });
-      }
+      scrollLines.forEach((line) => {
+        gsap.fromTo(
+          line,
+          { scaleX: 0, opacity: 0.4 },
+          {
+            scaleX: 1,
+            opacity: 1,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: line,
+              start: "top 92%",
+              end: "top 70%",
+              scrub: mobile ? 0.4 : 0.8,
+            },
+          }
+        );
+      });
 
       if (disciplinesSection && disciplinePanels.length) {
         const disciplinesTl = gsap.timeline({
@@ -401,9 +396,9 @@ export function HomeScrollEffects({
         );
       }
 
-      if (faqBlock && !mobile) {
+      if (faqBlock) {
         gsap.from(faqBlock, {
-          x: -40,
+          x: mobile ? -24 : -40,
           opacity: 0,
           duration: 0.85,
           ease: "power3.out",
@@ -450,36 +445,22 @@ export function HomeScrollEffects({
       }
     }, root);
 
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    window.addEventListener("resize", refresh);
-
-    const images = root.querySelectorAll("img");
-    let pendingImages = 0;
-    const onImageDone = () => {
-      pendingImages -= 1;
-      if (pendingImages <= 0) refresh();
+    // Measure once the layout has settled. ScrollTrigger already refreshes
+    // on window load and on real resizes, and ignores the phone address bar
+    // sliding in and out. Refreshing on every resize event or every lazy
+    // image load made phones re-measure mid-scroll and jump up and down;
+    // images here have fixed boxes, so loading them never moves anything.
+    let disposed = false;
+    const refresh = () => {
+      if (!disposed) ScrollTrigger.refresh();
     };
-    images.forEach((img) => {
-      if (img.complete) return;
-      pendingImages += 1;
-      img.addEventListener("load", onImageDone);
-      img.addEventListener("error", onImageDone);
-    });
-
     refresh();
     const refreshTimer = window.setTimeout(refresh, 200);
-    const refreshTimerLate = window.setTimeout(refresh, 800);
+    document.fonts?.ready.then(refresh);
 
     return () => {
+      disposed = true;
       window.clearTimeout(refreshTimer);
-      window.clearTimeout(refreshTimerLate);
-      window.removeEventListener("load", refresh);
-      window.removeEventListener("resize", refresh);
-      images.forEach((img) => {
-        img.removeEventListener("load", onImageDone);
-        img.removeEventListener("error", onImageDone);
-      });
       ctx.revert();
     };
   }, [scope]);

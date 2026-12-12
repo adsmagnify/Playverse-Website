@@ -13,6 +13,7 @@ import {
 } from "framer-motion";
 import { CursorTarget } from "@/components/SportCursor";
 import { isCoarsePointer } from "@/lib/perf";
+import { bgImageStyle } from "@/lib/bgImage";
 
 export function GlitchTitle({
   text,
@@ -243,8 +244,8 @@ export function DisciplineCard({
           className="pv-card pv-card--cyan relative h-full min-h-[320px] overflow-hidden bg-void-2 transition-transform duration-500 group-hover:scale-[1.01] md:min-h-[440px]"
         >
           <div
-            className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110 group-hover:saturate-150"
-            style={{ backgroundImage: `url(${image})` }}
+            className="pv-bg absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110 group-hover:saturate-150"
+            style={bgImageStyle(image)}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-void via-void/60 to-void/10" />
           <motion.div
@@ -354,8 +355,8 @@ export function ParallaxImage({
   return (
     <div ref={ref} className={`overflow-hidden ${className}`}>
       <motion.div
-        className="h-[125%] w-full bg-cover bg-center"
-        style={{ y, backgroundImage: `url(${src})` }}
+        className="pv-bg h-[125%] w-full bg-cover bg-center"
+        style={{ y, ...bgImageStyle(src) }}
       />
     </div>
   );

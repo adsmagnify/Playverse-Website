@@ -65,8 +65,6 @@ export function PageTransition({ children }: { children: ReactNode }) {
       return;
     }
 
-    const mobile = isMobilePerf();
-
     timelineRef.current?.kill();
 
     label.textContent = routeLabel(pathname);
@@ -81,14 +79,8 @@ export function PageTransition({ children }: { children: ReactNode }) {
     });
 
     timelineRef.current = tl;
-
-    if (mobile) {
-      tl.to(content, { opacity: 0, duration: 0.12, ease: "power2.out" }, 0)
-        .to(content, { opacity: 1, duration: 0.18, ease: "power2.out" }, 0.14);
-      return () => {
-        tl.kill();
-      };
-    }
+    // Phones get the same bar wipe as desktop, just a touch quicker.
+    if (isMobilePerf()) tl.timeScale(1.25);
 
     gsap.set(overlay, { opacity: 1, pointerEvents: "auto" });
     gsap.set(bars, {

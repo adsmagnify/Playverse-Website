@@ -1,21 +1,29 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
-import { isMobilePerf } from "@/lib/perf";
 
+const REDUCED = "(prefers-reduced-motion: reduce)";
+
+function subscribe(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+/** Shown on every device (phones included) unless reduced motion is on. */
 export function ScrollProgress() {
-  const [enabled, setEnabled] = useState(false);
+  const enabled = useSyncExternalStore(
+    subscribe,
+    () => !window.matchMedia(REDUCED).matches,
+    () => false
+  );
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 160,
     damping: 28,
     restDelta: 0.001,
   });
-
-  useEffect(() => {
-    setEnabled(!isMobilePerf());
-  }, []);
 
   if (!enabled) return null;
 

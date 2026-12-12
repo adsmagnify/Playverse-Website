@@ -13,12 +13,15 @@ export function PageHero({
   description,
   heading,
   priority = true,
+  imagePosition = "50% 50%",
 }: {
   badge: string;
   image: string;
   description?: string;
   heading: ReactNode;
   priority?: boolean;
+  /** CSS object-position for the photo, e.g. "50% 70%" to show more of the lower part. */
+  imagePosition?: string;
 }) {
   return (
     <section className="relative h-svh overflow-hidden">
@@ -30,7 +33,8 @@ export function PageHero({
           priority={priority}
           draggable={false}
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover"
+          style={{ objectPosition: imagePosition }}
         />
       </div>
       <div className="pointer-events-none absolute inset-0 z-[1]">

@@ -12,7 +12,6 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { shouldUseSmoothScroll } from "@/lib/perf";
-import "lenis/dist/lenis.css";
 
 gsap.registerPlugin(ScrollTrigger);
 // Phones: don't re-measure every scroll trigger when the address bar

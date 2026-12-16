@@ -115,7 +115,6 @@ export function Header() {
           </CursorTarget>
         </div>
 
-        <meta name="google-site-verification" content="4WRkDlQoFWbhKseG3ifSYKJvx_yHN8mbfcTSm8-BKTw" />
       </header>
 
       <AnimatePresence>
